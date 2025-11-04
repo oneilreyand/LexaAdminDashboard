@@ -75,7 +75,7 @@ export function DatePicker({ className, date, onDateChange }) {
                 numberOfMonths={1}
                 className="pointer-events-auto dark:text-dark-text"
                 modifiersStyles={{
-                  selected: { backgroundColor: '#7183e8', color: 'white' },
+                  selected: { backgroundColor: 'rgb(29, 160, 255)', color: 'white' },
                 }}
               />
             </div>

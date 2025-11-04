@@ -1,7 +1,7 @@
 import React from 'react'
 import Card from '../atoms/Card'
 import AreaChart from '../molecules/AreaChart'
-import { TrendingUp, DollarSign, Users, ShoppingCart } from 'lucide-react'
+import { TrendingUp, DollarSign, Users, ShoppingCart, Video, Eye, Trophy } from 'lucide-react'
 
 const StatsCard = ({ title, value, change, changeType, icon, chartData, chartCategories }) => {
   const getChangeColor = () => {
@@ -14,6 +14,9 @@ const StatsCard = ({ title, value, change, changeType, icon, chartData, chartCat
     if (icon === 'dollar') return 'bg-snackbar-success/30'
     if (icon === 'users') return 'bg-blue-500/30'
     if (icon === 'cart') return 'bg-green-500/30'
+    if (icon === 'video') return 'bg-purple-500/30'
+    if (icon === 'eye') return 'bg-indigo-500/30'
+    if (icon === 'trophy') return 'bg-yellow-500/30'
     return 'bg-gray-500/30'
   }
 
@@ -21,6 +24,9 @@ const StatsCard = ({ title, value, change, changeType, icon, chartData, chartCat
     if (icon === 'dollar') return 'text-snackbar-success'
     if (icon === 'users') return 'text-blue-500'
     if (icon === 'cart') return 'text-green-500'
+    if (icon === 'video') return 'text-purple-500'
+    if (icon === 'eye') return 'text-indigo-500'
+    if (icon === 'trophy') return 'text-yellow-500'
     return 'text-gray-500'
   }
 
@@ -28,6 +34,9 @@ const StatsCard = ({ title, value, change, changeType, icon, chartData, chartCat
     if (icon === 'dollar') return <DollarSign className="h-6 w-6" />
     if (icon === 'users') return <Users className="h-6 w-6" />
     if (icon === 'cart') return <ShoppingCart className="h-6 w-6" />
+    if (icon === 'video') return <Video className="h-6 w-6" />
+    if (icon === 'eye') return <Eye className="h-6 w-6" />
+    if (icon === 'trophy') return <Trophy className="h-6 w-6" />
     return <DollarSign className="h-6 w-6" />
   }
 

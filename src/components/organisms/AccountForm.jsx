@@ -1,51 +1,77 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import Button from "../atoms/Button";
 import Input from "../atoms/Input";
 import Label from "../atoms/Label";
 import Card from "../atoms/Card";
 import Alert from "../atoms/Alert";
-import useSnackbar from "../../hooks/useSnackbar";
+import authService from "../../services/authService";
+import { updateProfileById } from "../../store/action/authActions";
 
-function AccountForm() {
-  const { showSuccess, showInfo } = useSnackbar();
+function AccountForm({ userData, loading }) {
+  const dispatch = useDispatch();
+  const { loading: authLoading, error: authError } = useSelector(state => state.authReducers);
+  // const {showInfo } = useSnackbar();
   const [formData, setFormData] = useState({
-    firstName: "John",
-    lastName: "Doe",
-    email: "john.doe@example.com",
-    organization: "ThemeSelection",
-    phoneNumber: "202 555 0111",
+    name: "",
+    lastName: "",
+    email: "",
+    phoneNumber: "",
     address: "",
-    state: "California",
-    zipCode: "231465",
-    country: "",
-    language: "",
-    timezone: "",
-    currency: ""
+    provinsi: "",
+    kotaKabupaten: "",
+    kecamatan: "",
+    githubLink: "",
+    avatar: "",
   });
+
+  useEffect(() => {
+    if (userData) {
+      setFormData({
+        name: userData.name || "",
+        lastName: userData.profile?.lastName || "",
+        email: userData.email || "",
+        phoneNumber: userData.profile?.phoneNumber || "",
+        address: userData.profile?.address || "",
+        provinsi: userData.profile?.provinsi || "",
+        kotaKabupaten: userData.profile?.kotaKabupaten || "",
+        kecamatan: userData.profile?.kecamatan || "",
+        githubLink: userData.profile?.githubLink || "",
+        avatar: userData.profile?.avatar || "",
+      });
+    }
+  }, [userData]);
 
   const handleInputChange = (field, value) => {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
+  // const isFormValid = Object.values(formData).every(value => value.trim() !== "");
+
   const handleSave = () => {
-    showSuccess("Changes saved successfully!");
+    const userId = authService.getUserIdFromToken();
+    dispatch(updateProfileById(userId, formData));
   };
 
   const handleCancel = () => {
-    showInfo("Changes discarded.");
+    // showInfo("Changes discarded.");
   };
+
+  if (loading) {
+    return <div>Loading...</div>;
+  }
 
   return (
     <div className="space-y-8 max-w-6xl mx-auto">
       <Card className="p-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-2">
-            <Label htmlFor="firstName">First Name</Label>
+            <Label htmlFor="name">Name</Label>
             <Input
-              id="firstName"
-              value={formData.firstName}
-              onChange={(e) => handleInputChange("firstName", e.target.value)}
-              placeholder="Enter your first name"
+              id="name"
+              value={formData.name}
+              onChange={(e) => handleInputChange("name", e.target.value)}
+              placeholder="Enter your name"
             />
           </div>
 
@@ -71,22 +97,12 @@ function AccountForm() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="organization">Organization</Label>
-            <Input
-              id="organization"
-              value={formData.organization}
-              onChange={(e) => handleInputChange("organization", e.target.value)}
-              placeholder="Enter your organization"
-            />
-          </div>
-
-          <div className="space-y-2">
             <Label htmlFor="phoneNumber">Phone Number</Label>
             <Input
               id="phoneNumber"
               value={formData.phoneNumber}
               onChange={(e) => handleInputChange("phoneNumber", e.target.value)}
-              placeholder="202 555 0111"
+              placeholder="Enter your phone number"
             />
           </div>
 
@@ -101,68 +117,54 @@ function AccountForm() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="state">State</Label>
+            <Label htmlFor="provinsi">Provinsi</Label>
             <Input
-              id="state"
-              value={formData.state}
-              onChange={(e) => handleInputChange("state", e.target.value)}
-              placeholder="Enter your state"
+              id="provinsi"
+              value={formData.provinsi}
+              onChange={(e) => handleInputChange("provinsi", e.target.value)}
+              placeholder="Enter your provinsi"
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="zipCode">Zip Code</Label>
+            <Label htmlFor="kotaKabupaten">Kota/Kabupaten</Label>
             <Input
-              id="zipCode"
-              value={formData.zipCode}
-              onChange={(e) => handleInputChange("zipCode", e.target.value)}
-              placeholder="Enter zip code"
+              id="kotaKabupaten"
+              value={formData.kotaKabupaten}
+              onChange={(e) => handleInputChange("kotaKabupaten", e.target.value)}
+              placeholder="Enter your kota/kabupaten"
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="country">Country</Label>
+            <Label htmlFor="kecamatan">Kecamatan</Label>
             <Input
-              id="country"
-              value={formData.country}
-              onChange={(e) => handleInputChange("country", e.target.value)}
-              placeholder="Select country"
+              id="kecamatan"
+              value={formData.kecamatan}
+              onChange={(e) => handleInputChange("kecamatan", e.target.value)}
+              placeholder="Enter your kecamatan"
             />
           </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="language">Language</Label>
+          <div className="space-y-2 md:col-span-2">
+            <Label htmlFor="githubLink">GitHub Link</Label>
             <Input
-              id="language"
-              value={formData.language}
-              onChange={(e) => handleInputChange("language", e.target.value)}
-              placeholder="Select Language"
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="timezone">Timezone</Label>
-            <Input
-              id="timezone"
-              value={formData.timezone}
-              onChange={(e) => handleInputChange("timezone", e.target.value)}
-              placeholder="Select Timezone"
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="currency">Currency</Label>
-            <Input
-              id="currency"
-              value={formData.currency}
-              onChange={(e) => handleInputChange("currency", e.target.value)}
-              placeholder="Select Currency"
+              id="githubLink"
+              value={formData.githubLink}
+              onChange={(e) => handleInputChange("githubLink", e.target.value)}
+              placeholder="Enter your GitHub link"
             />
           </div>
         </div>
 
+        {authError && (
+          <Alert type="error" title="Error">
+            {authError}
+          </Alert>
+        )}
+
         <div className="flex flex-row sm:flex-row gap-3 mt-4 space-x-4">
-          <Button onClick={handleSave} className="w-1/2">
+          <Button onClick={handleSave} disabled={authLoading} loading={authLoading} spinnerType={"spinner"} className="w-1/2">
             Save changes
           </Button>
           <Button variant="secondary" styleType="outline" onClick={handleCancel} className="w-1/2">

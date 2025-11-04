@@ -9,6 +9,9 @@ import Settings from "./Settings"
 import CourseDetail from './CourseDetail'
 import ListVideoPage from "./ListVideoPage"
 import BuddyListPage from "./BuddyListPage"
+import QuestPage from "./QuestPage"
+import Login from "./Login"
+import Register from "./Register"
 
 export {
     Dashboard,
@@ -21,5 +24,8 @@ export {
     Settings,
     CourseDetail,
     ListVideoPage,
-    BuddyListPage
+    BuddyListPage,
+    QuestPage,
+    Login,
+    Register
 }

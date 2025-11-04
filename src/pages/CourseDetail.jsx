@@ -7,6 +7,9 @@ import Button from '../components/atoms/Button';
 import Badge from '../components/atoms/Badge';
 import Avatar from '../components/atoms/Avatar';
 import Separator from '../components/atoms/Separator';
+import StatsCard from '../components/organisms/StatsCard';
+import PieChart from '../components/molecules/PieChart';
+import { HorizontalBarChart } from '../components/molecules/HorizontalBarChart';
 import {
   Share2,
   Bookmark,
@@ -72,6 +75,56 @@ const CourseDetail = () => {
 
   const backPath = localStorage.getItem('pathVideo');
 
+  // Mock analytics data for the video
+  const analyticsData = {
+    totalStudents: students,
+    studentCharacteristics: {
+      data: [35, 25, 20, 15, 5], // percentages
+      labels: ['Beginner', 'Intermediate', 'Advanced', 'Expert', 'Professional']
+    },
+    studentDistribution: [
+      { name: '18-24', value: 25, color: '#3B82F6' },
+      { name: '25-34', value: 40, color: '#10B981' },
+      { name: '35-44', value: 20, color: '#F59E0B' },
+      { name: '45-54', value: 10, color: '#EF4444' },
+      { name: '55+', value: 5, color: '#8B5CF6' }
+    ],
+    completedWithProject: 1247,
+    trendingCourses: [
+      { name: 'AI', value: 95, color: '#3B82F6' },
+      { name: 'UI/UX', value: 87, color: '#10B981' },
+      { name: 'Frontend', value: 78, color: '#F59E0B' },
+      { name: 'Data Science', value: 72, color: '#EF4444' },
+      { name: 'DevOps', value: 65, color: '#8B5CF6' }
+    ],
+    courseStatus: 'Free',
+    // Additional analytics
+    averageWatchTime: '42m 15s',
+    completionRate: 78,
+    averageRating: 4.7,
+    totalViews: 45230,
+    deviceTypes: {
+      data: [65, 25, 10],
+      labels: ['Desktop', 'Mobile', 'Tablet']
+    },
+    geographicData: [
+      { name: 'Indonesia', value: 35, color: '#FF6B6B' },
+      { name: 'USA', value: 25, color: '#4ECDC4' },
+      { name: 'India', value: 20, color: '#45B7D1' },
+      { name: 'UK', value: 12, color: '#96CEB4' },
+      { name: 'Others', value: 8, color: '#FFEAA7' }
+    ],
+    engagementData: [
+      { name: 'Mon', value: 85 },
+      { name: 'Tue', value: 92 },
+      { name: 'Wed', value: 78 },
+      { name: 'Thu', value: 88 },
+      { name: 'Fri', value: 95 },
+      { name: 'Sat', value: 72 },
+      { name: 'Sun', value: 68 }
+    ]
+  };
+
   // Function to check if URL is YouTube and extract video ID
   const getYouTubeVideoId = (url) => {
     const regex = /(?:youtube\.com\/(?:[^/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?/s]{11})/;
@@ -112,52 +165,54 @@ const CourseDetail = () => {
                   <Bookmark className="h-5 w-5" />
               </div>
             </div>
-            <div className="w-[65%] p-8">
-              {/* Video Player */}
-              <Card className="overflow-hidden mb-8 border shadow-sm p-0">
-                <div className="aspect-video bg-black relative">
-                  {videoUrl && isYouTubeVideo && youtubeVideoId ? (
-                    <iframe
-                      className="w-full h-full absolute inset-0"
-                      src={`https://www.youtube.com/embed/${youtubeVideoId}?autoplay=1&mute=1&rel=0`}
-                      title={title}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-                      allowFullScreen
-                    ></iframe>
-                  ) : videoUrl ? (
-                    <video
-                      className="w-full h-full absolute inset-0"
-                      controls
-                      autoPlay
-                      muted
-                      poster={posterUrl}
-                      preload="metadata"
-                      playsInline
-                    >
-                      <source src={videoUrl} type="video/mp4" />
-                      Your browser does not support the video tag.
-                    </video>
-                  ) : (
-                    <img
-                      src={posterUrl}
-                      alt={title}
-                      className="w-full h-full object-cover"
-                    />
-                  )}
-                </div>
-              </Card>
+            <div className="flex flex-col lg:flex-row gap-8">
+              {/* Video Player and Course Content */}
+              <div className="w-full lg:w-[65%]">
+                {/* Video Player */}
+                <Card className="overflow-hidden mb-8 border shadow-sm p-0">
+                  <div className="aspect-video bg-black relative">
+                    {videoUrl && isYouTubeVideo && youtubeVideoId ? (
+                      <iframe
+                        className="w-full h-full absolute inset-0"
+                        src={`https://www.youtube.com/embed/${youtubeVideoId}?autoplay=1&mute=1&rel=0`}
+                        title={title}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                        allowFullScreen
+                      ></iframe>
+                    ) : videoUrl ? (
+                      <video
+                        className="w-full h-full absolute inset-0"
+                        controls
+                        autoPlay
+                        muted
+                        poster={posterUrl}
+                        preload="metadata"
+                        playsInline
+                      >
+                        <source src={videoUrl} type="video/mp4" />
+                        Your browser does not support the video tag.
+                      </video>
+                    ) : (
+                      <img
+                        src={posterUrl}
+                        alt={title}
+                        className="w-full h-full object-cover"
+                      />
+                    )}
+                  </div>
+                </Card>
 
-              {/* Course Content */}
-              <div className="space-y-8">
-                {/* About */}
-                <section>
-                  <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-3">
-                    About this course
-                  </h2>
-                  <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-                    {description}
-                  </p>
-                </section>
+                {/* Course Content */}
+                <div className="space-y-8">
+                  {/* About */}
+                  <section>
+                    <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-3">
+                      About this course
+                    </h2>
+                    <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+                      {description}
+                    </p>
+                  </section>
 
                 <Separator />
 
@@ -247,6 +302,101 @@ const CourseDetail = () => {
                 </section>
               </div>
             </div>
+
+            {/* Analytics Sidebar */}
+            <div className="w-full lg:w-[35%] space-y-6">
+              {/* Main Analytics Card */}
+              <Card className="p-6">
+                <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-6">
+                  Analytics
+                </h2>
+                <div className="space-y-6">
+
+                  {/* Status Course (Berbayar/Free) */}
+                  <StatsCard
+                    title="Course Status"
+                    value={analyticsData.courseStatus}
+                    icon="dollar"
+                    change="Free"
+                    changeType="positive"
+                  />
+
+                  {/* Jumlah Student pada Video */}
+                  <StatsCard
+                    title="Total Students"
+                    value={analyticsData.totalStudents.toLocaleString()}
+                    icon="users"
+                    change="+12%"
+                    changeType="positive"
+                  />
+
+                  {/* Average Watch Time */}
+                  <StatsCard
+                    title="Avg Watch Time"
+                    value={analyticsData.averageWatchTime}
+                    icon="video"
+                    change="+5m"
+                    changeType="positive"
+                  />
+
+                  {/* Completion Rate */}
+                  <StatsCard
+                    title="Completion Rate"
+                    value={`${analyticsData.completionRate}%`}
+                    icon="trophy"
+                    change="+3%"
+                    changeType="positive"
+                  />
+
+                  {/* Average Rating */}
+                  <StatsCard
+                    title="Average Rating"
+                    value={analyticsData.averageRating.toString()}
+                    icon="eye"
+                    change="+0.2"
+                    changeType="positive"
+                  />
+
+                  {/* Total Student */}
+                  <StatsCard
+                    title="Total Student"
+                    value={analyticsData.totalViews.toLocaleString()}
+                    icon="eye"
+                    change="+15%"
+                    changeType="positive"
+                  />
+                  {/* Device Types */}
+                  <div>
+                    <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
+                      Device Types
+                    </h3>
+                    <PieChart
+                      data={analyticsData.deviceTypes.data}
+                      labels={analyticsData.deviceTypes.labels}
+                      height={200}
+                    />
+                  </div>
+
+                  {/* Sebaran Data Student */}
+                  <div>
+                    <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
+                      Student Age Distribution
+                    </h3>
+                    <HorizontalBarChart data={analyticsData.studentDistribution} height={200} />
+                  </div>
+
+                  {/* Geographic Distribution */}
+                  <div>
+                    <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
+                      Geographic Distribution
+                    </h3>
+                    <HorizontalBarChart data={analyticsData.geographicData} height={200} />
+                  </div>
+               
+                </div>
+              </Card>
+            </div>
+          </div>
           </div>
         </Card>
       </div>

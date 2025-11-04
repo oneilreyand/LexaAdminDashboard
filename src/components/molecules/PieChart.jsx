@@ -1,10 +1,10 @@
 import React from 'react';
 import ReactApexChart from 'react-apexcharts';
 
-const PieChart = ({ data, labels, height = 300, colors = ['#9155fd', '#7183e8', '#10B981', '#F59E0B', '#EF4444'] }) => {
+const PieChart = ({ data, labels, height = 300, colors = ['rgb(29, 160, 255)', 'rgb(29, 160, 255)', '#10B981', '#F59E0B', '#EF4444'] }) => {
   const options = {
     chart: {
-      type: 'pie',
+      type: 'donut',
     },
     labels: labels,
     colors: colors,
@@ -15,6 +15,13 @@ const PieChart = ({ data, labels, height = 300, colors = ['#9155fd', '#7183e8', 
       y: {
         formatter: function (val) {
           return val + "%"
+        }
+      }
+    },
+    plotOptions: {
+      pie: {
+        donut: {
+          size: '65%'
         }
       }
     },
@@ -37,7 +44,7 @@ const PieChart = ({ data, labels, height = 300, colors = ['#9155fd', '#7183e8', 
     <ReactApexChart
       options={options}
       series={series}
-      type="pie"
+      type="donut"
       height={height}
     />
   );

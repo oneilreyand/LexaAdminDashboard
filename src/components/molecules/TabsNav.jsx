@@ -2,12 +2,16 @@ import React, { useState } from "react";
 import { useSelector } from "react-redux";
 import DropdownMenu from "../atoms/DropdownMenu";
 
-const TabsNav = ({ tabs, onTabChange }) => {
-  const [activeTab, setActiveTab] = useState(tabs[0]?.id || "");
+const TabsNav = ({ tabs, onTabChange, activeTab: propActiveTab }) => {
+  const [internalActiveTab, setInternalActiveTab] = useState(tabs[0]?.id || "");
   const isDarkMode = useSelector(state => state.theme.isDarkMode);
 
+  const activeTab = propActiveTab !== undefined ? propActiveTab : internalActiveTab;
+
   const handleClick = (id) => {
-    setActiveTab(id);
+    if (propActiveTab === undefined) {
+      setInternalActiveTab(id);
+    }
     if (onTabChange) {
       onTabChange(id);
     }
@@ -33,8 +37,8 @@ const TabsNav = ({ tabs, onTabChange }) => {
                 ${
                   activeTab === tab.id
                     ? isDarkMode
-                      ? "bg-indigo-900/30 text-indigo-300"
-                      : "bg-indigo-100 text-indigo-600"
+                      ? "bg-dark-sidebar text-primary"
+                      : "bg-primary/20 text-primary"
                     : isDarkMode
                       ? "text-gray-300 hover:bg-gray-700/50"
                       : "text-gray-600 hover:bg-gray-100"

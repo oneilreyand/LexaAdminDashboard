@@ -2,28 +2,24 @@ import { useState, useEffect, useCallback } from 'react';
 
 export default function useOnline() {
   const [isOnline, setIsOnline] = useState(navigator.onLine);
-  const [speed, setSpeed] = useState(0); // in Mbps
+  const [connection, setConnection] = useState({
+    effectiveType: 'unknown',
+    downlink: 0,
+    rtt: 0
+  });
 
-  const checkSpeed = useCallback(async () => {
-    if (!isOnline) {
-      setSpeed(0);
-      return;
+  const updateConnection = useCallback(() => {
+    if ('connection' in navigator) {
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (conn) {
+        setConnection({
+          effectiveType: conn.effectiveType || 'unknown',
+          downlink: conn.downlink || 0,
+          rtt: conn.rtt || 0
+        });
+      }
     }
-    try {
-      const start = Date.now();
-      await fetch('https://www.google.com/favicon.ico', {
-        method: 'GET',
-        cache: 'no-cache'
-      });
-      const end = Date.now();
-      const duration = (end - start) / 1000; // seconds
-      const size = 1024; // assume 1KB for favicon
-      const speedMbps = (size * 8) / (duration * 1000); // Mbps
-      setSpeed(Math.round(speedMbps * 100) / 100);
-    } catch {
-      setSpeed(0);
-    }
-  }, [isOnline]);
+  }, [setConnection]);
 
   useEffect(() => {
     const handleOnline = () => setIsOnline(true);
@@ -32,23 +28,27 @@ export default function useOnline() {
     window.addEventListener('online', handleOnline);
     window.addEventListener('offline', handleOffline);
 
-    // Poll every 2 seconds to ensure accuracy
-    const interval = setInterval(() => {
-      setIsOnline(navigator.onLine);
-    }, 2000);
+    updateConnection();
+
+    // Listen for connection changes if supported
+    if ('connection' in navigator) {
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (conn) {
+        conn.addEventListener('change', updateConnection);
+      }
+    }
 
     return () => {
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
-      clearInterval(interval);
+      if ('connection' in navigator) {
+        const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        if (conn) {
+          conn.removeEventListener('change', updateConnection);
+        }
+      }
     };
-  }, []);
+  }, [updateConnection]);
 
-  useEffect(() => {
-    checkSpeed();
-  }, [isOnline, checkSpeed]);
-
-  console.log(speed, 'speed')
-
-  return { isOnline, speed };
+  return { isOnline, connection };
 }

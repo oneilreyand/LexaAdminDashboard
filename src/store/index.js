@@ -1,5 +1,4 @@
 import { configureStore } from '@reduxjs/toolkit';
-import thunk from 'redux-thunk';
 import testReducer from './reducer/test_reducer';
 import themeReducer from './reducer/theme_reducer';
 import snackbarReducer from './reducer/snackbar_reducer';
@@ -8,6 +7,9 @@ import calendarReducer from './reducer/calendar_reducer';
 import sidebarReducer from './reducer/sidebar_reducer';
 import courseVideosReducer from './reducer/courseVideosReducer';
 import buddyReducer from './reducer/buddyReducer';
+import authReducer from './reducer/auth_reducer';
+import activityLogReducer from './reducer/activityLogReducer';
+import notificationReducer from './reducer/notificationReducer';
 
 const store = configureStore({
   reducer: {
@@ -19,8 +21,11 @@ const store = configureStore({
     sidebar: sidebarReducer,
     courseVideos: courseVideosReducer,
     buddies: buddyReducer,
+    authReducers: authReducer,
+    activityLogs: activityLogReducer,
+    notifications: notificationReducer,
   },
-  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(thunk),
+  middleware: (getDefaultMiddleware) => getDefaultMiddleware(),
   devTools: import.meta.env.MODE !== 'production', // kalau Vite
 });
 

@@ -1,17 +1,20 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState, useRef } from 'react'
+import { useDispatch } from "react-redux";
 import StatsCard from '../components/organisms/StatsCard'
 import CongratulationsCard from '../components/organisms/CongratulationsCard'
 import TopCourses from '../components/organisms/TopCourses'
 import HorizontalBarChartCard from '../components/organisms/HorizontalBarChartCard'
 import PopularInstructorsCard from '../components/organisms/PopularInstructorsCard'
 
-function Dashboard() {
-  const [showMenu, setShowMenu] = useState(false);
 
+function Dashboard() {
+
+  const [showMenu, setShowMenu] = useState(false);
+  
   // Sample data for charts
   const orderStatsData = [14, 55, 41, 17, 15]
   const orderStatsLabels = ['UI/UX Design', 'Front Ende Developer', 'Back End Developer', 'AI Enginer', 'QA']
-  const orderStatsColors = ['#7183e8', '#7183e8', '#10B981', '#F59E0B', '#EF4444']
+  const orderStatsColors = ['rgb(29, 160, 255)', 'rgb(29, 160, 255)', '#10B981', '#F59E0B', '#EF4444']
   const horizontalData = orderStatsLabels.map((name, i) => ({ name, value: orderStatsData[i], color: orderStatsColors[i] }))
 
   // Sample data for instructors
@@ -94,6 +97,7 @@ function Dashboard() {
                 <button className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 w-full text-left" onClick={() => navigator.share ? navigator.share({title: 'Dashboard', url: window.location.href}) : alert('Share not supported')}>
                   <i className="bx bx-share mr-2"></i>Share
                 </button>
+             
               </div>
             </div>
           )}
@@ -110,7 +114,7 @@ function Dashboard() {
           changeType="positive"
           icon="dollar"
           chartData={[44, 55, 41, 17, 15]}
-          chartCategories={['Mon', 'Tue', 'Wed', 'Thu', 'Fri']}
+          chartCategories={['Jan', 'Feb', 'Mar', 'Apr', 'May']}
         />
 
         {/* Congratulations Card */}

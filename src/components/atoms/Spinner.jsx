@@ -21,7 +21,7 @@ const Spinner = ({
   };
 
   const colorHexMap = {
-    primary: '#7183e8',
+    primary: 'rgb(29, 160, 255)',
     secondary: '#6b7280',
     success: '#10b981',
     danger: '#ef4444',

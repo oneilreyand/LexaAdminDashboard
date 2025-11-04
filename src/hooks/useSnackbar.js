@@ -5,7 +5,6 @@ const useSnackbar = () => {
   const dispatch = useDispatch()
 
   const showMessage = (message, type = 'info', duration = 4000) => {
-    console.log(`Snackbar triggered: ${type} - "${message}"`)
     dispatch(enqueueSnackbar(message, type, duration))
   }
 

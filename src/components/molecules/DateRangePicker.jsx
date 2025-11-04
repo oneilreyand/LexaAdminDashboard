@@ -166,9 +166,9 @@ export function DateRangePicker({ className, date, onDateChange }) {
                   numberOfMonths={1}
                   className="pointer-events-auto dark:text-dark-text"
                   modifiersStyles={{
-                    range_start: { backgroundColor: '#7183e8', color: 'white' },
-                    range_end: { backgroundColor: '#7183e8', color: 'white' },
-                    range_middle: { backgroundColor: '#7183e8', color: 'white' },
+                    range_start: { backgroundColor: 'rgb(29, 160, 255)', color: 'white' },
+                    range_end: { backgroundColor: 'rgb(29, 160, 255)', color: 'white' },
+                    range_middle: { backgroundColor: 'rgb(29, 160, 255)', color: 'white' },
                   }}
                 />
               </div>
@@ -195,9 +195,9 @@ export function DateRangePicker({ className, date, onDateChange }) {
                   numberOfMonths={1}
                   className="pointer-events-auto dark:text-dark-text"
                   modifiersStyles={{
-                    range_start: { backgroundColor: '#7183e8', color: 'white' },
-                    range_end: { backgroundColor: '#7183e8', color: 'white' },
-                    range_middle: { backgroundColor: '#7183e8', color: 'white' },
+                    range_start: { backgroundColor: 'rgb(29, 160, 255)', color: 'white' },
+                    range_end: { backgroundColor: 'rgb(29, 160, 255)', color: 'white' },
+                    range_middle: { backgroundColor: 'rgb(29, 160, 255)', color: 'white' },
                   }}
                 />
               </div>

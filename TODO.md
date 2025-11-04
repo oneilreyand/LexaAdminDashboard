@@ -1,6 +1,4 @@
-- [x] Create MonthlyEarningsTable.jsx component with columns: Bulan, Status, Action (Withdraw button)
-- [x] Implement pagination using existing Pagination component
-- [x] Edit BuddyBalance.jsx to import and render MonthlyEarningsTable below Monthly Earnings label
-- [x] Add yearly income graph in analytics section
-- [x] Add month labels and income values to the chart
-- [x] Refactor BuddyListPage to atomic design: extract BuddyAnalyticsTab and BuddyVideosTab to organisms
+- [x] Add clearNotification action in notificationActions.js
+- [x] Update notificationReducer.js to handle CLEAR_NOTIFICATION
+- [x] Add clear button in NotificationDropdown.jsx for individual notifications
+- [ ] Test the clear functionality

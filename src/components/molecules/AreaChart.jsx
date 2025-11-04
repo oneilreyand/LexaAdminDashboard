@@ -9,7 +9,7 @@ const AreaChart = ({ data, categories, height = 80, colors = ['#71DD37'] }) => {
         show: false
       },
       sparkline: {
-        enabled: false
+        enabled: true
       }
     },
     stroke: {

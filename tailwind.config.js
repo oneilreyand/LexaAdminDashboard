@@ -1,31 +1,29 @@
 // tailwind.config.js
-import defaultTheme from'tailwindcss/defaultTheme';
+import defaultTheme from 'tailwindcss/defaultTheme';
 
-// eslint-disable-next-line no-undef
-module.exports = {
-  content: [
-    "./src/**/*.{js,jsx,ts,tsx}",
-  ],
+export default {
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   darkMode: 'class',
   theme: {
     extend: {
-  colors: {
-    primary: '#7183e8',
-    'sidebar-text': '#6f6b7d',
-    'sidebar-bg': '#f7f7f9',
-    'sub-menu-active': '#7183e8', // Warna ungu untuk sub-menu
-    'custom-blue-500': '#7183e8',
-    'custom-blue-600': '#6470c4',
-    'dark-bg': '#1e1e2e',
-    'dark-sidebar': '#252836',
-    'dark-text': '#e0e0e0',
-    // Snackbar colors
-    'snackbar-success': '#71DD37',
-    'snackbar-info': '#7183e8',
-    'snackbar-warning': '#F59E0B',
-    'snackbar-error': '#ff3e1d',
-    'snackbar-question': '#8B5CF6',
-  },
+      colors: {
+        ...defaultTheme.colors,
+        primary: 'rgb(29, 160, 255)',
+        'sidebar-text': '#6f6b7d',
+        'sidebar-bg': '#f7f7f9',
+        'sub-menu-active': 'rgb(29, 160, 255)', // Warna ungu untuk sub-menu
+        'custom-blue-500': 'rgb(29, 160, 255)',
+        'custom-blue-600': 'rgb(29, 160, 255)',
+        'dark-bg': '#1e1e2e',
+        'dark-sidebar': '#252836',
+        'dark-text': '#e0e0e0',
+        // Snackbar colors
+        'snackbar-success': '#71DD37',
+        'snackbar-info': 'rgb(29, 160, 255)',
+        'snackbar-warning': '#F59E0B',
+        'snackbar-error': '#ff3e1d',
+        'snackbar-question': '#8B5CF6',
+      },
 
       boxShadow: {
         'custom-1': '0 0.125rem 0.25rem rgba(161, 171, 185, 0.075)',

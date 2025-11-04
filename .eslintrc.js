@@ -1,5 +1,3 @@
-/* eslint-env node */
-/* eslint-disable no-undef */
 module.exports = {
   env: {
     browser: true,
@@ -12,12 +10,35 @@ module.exports = {
   ],
   overrides: [
     {
-      files: ['*.js', '*.cjs'],
-    env: {
-      node: true
-    },
+      files: ['.eslintrc.js'],
+      env: {
+        node: true
+      },
       parserOptions: {
         sourceType: 'script'
+      }
+    },
+    {
+      files: ['*.js', '*.cjs'],
+      env: {
+        node: true
+      },
+      parserOptions: {
+        sourceType: 'script'
+      }
+    },
+    {
+      files: ['public/firebase-messaging-sw.js'],
+      env: {
+        browser: true,
+        serviceworker: true
+      },
+      globals: {
+        importScripts: 'readonly',
+        firebase: 'readonly'
+      },
+      rules: {
+        'no-undef': 'off'
       }
     }
   ],

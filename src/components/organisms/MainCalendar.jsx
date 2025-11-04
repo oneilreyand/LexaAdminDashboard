@@ -156,7 +156,7 @@ export function MainCalendar({
                               ) : hourEvents.length === 1 ? (
                                 calculateEventPositions(hourEvents).map(event => (
                                   <div key={event.id} className={`absolute p-1 rounded text-xs cursor-pointer ${
-                                    event.type === 'business' ? 'bg-blue-100 dark:bg-blue-800 text-blue-800 dark:text-blue-200' :
+                                    event.type === 'business' ? 'bg-primary/10 dark:bg-primary/20 text-primary dark:text-primary' :
                                     event.type === 'personal' ? 'bg-green-100 dark:bg-green-800 text-green-800 dark:text-green-200' :
                                     event.type === 'family' ? 'bg-purple-100 dark:bg-purple-800 text-purple-800 dark:text-purple-200' :
                                     event.type === 'holiday' ? 'bg-red-100 dark:bg-red-800 text-red-800 dark:text-red-200' :
@@ -252,7 +252,7 @@ export function MainCalendar({
                           {hourEvents.length > 0 ? (
                             calculateEventPositions(hourEvents).map(event => (
                               <div key={event.id} className={`absolute p-1 rounded text-xs cursor-pointer ${
-                                event.type === 'business' ? 'bg-blue-100 dark:bg-blue-800 text-blue-800 dark:text-blue-200' :
+                                event.type === 'business' ? 'bg-primary/10 dark:bg-primary/20 text-primary dark:text-primary' :
                                 event.type === 'personal' ? 'bg-green-100 dark:bg-green-800 text-green-800 dark:text-green-200' :
                                 event.type === 'family' ? 'bg-purple-100 dark:bg-purple-800 text-purple-800 dark:text-purple-200' :
                                 event.type === 'holiday' ? 'bg-red-100 dark:bg-red-800 text-red-800 dark:text-red-200' :
@@ -291,9 +291,8 @@ export function MainCalendar({
           <AddEventForm
             defaultDate={selectedEvent.date}
             onClose={() => setOffCanvasOpen(false)}
-            onAddEvent={(updatedEvent) => {
+            onAddEvent={() => {
               // Here you can handle event update logic, e.g., dispatch an action or update state
-              console.log('Updated event:', updatedEvent);
               setOffCanvasOpen(false);
             }}
             {...selectedEvent}

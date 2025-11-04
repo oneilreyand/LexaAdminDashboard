@@ -107,7 +107,7 @@ const DataTableWithPagination = () => {
             Pagination Documentation
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-400">
-            Komponen pagination yang reusable untuk navigasi halaman data
+            Reusable pagination component for data page navigation
           </p>
         </div>
 

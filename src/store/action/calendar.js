@@ -8,7 +8,7 @@ export const getDataCalendar = () => {
     }
 
     const onError = (err) => {
-      console.log(err)
+      console.error(err)
     }
 
     try {
@@ -30,7 +30,7 @@ export const getDataCalendar = () => {
         },
         {
           id: 2,
-          title: "Event 2 yang judulnya panjang",
+          title: "Event 2 with long title",
           startTime: "13:30",
           endTime: "15:00",
           startDate: "2025-09-19",
@@ -111,7 +111,7 @@ export const getDataCalendar = () => {
         },
         {
           id: 11,
-          title: "Event 2 yang judulnya panjang 2",
+          title: "Event 2 with long title 2",
           startTime: "13:30",
           endTime: "15:00",
           startDate: "2025-09-19",
@@ -120,7 +120,7 @@ export const getDataCalendar = () => {
         },
         {
           id: 12,
-          title: "Event 2 yang judulnya panjang 3",
+          title: "Event 2 with long title 3",
           startTime: "13:30",
           endTime: "15:00",
           startDate: "2025-09-19",

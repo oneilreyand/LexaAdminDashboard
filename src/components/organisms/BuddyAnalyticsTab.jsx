@@ -11,8 +11,8 @@ const BuddyAnalyticsTab = ({ analytics }) => {
       <h3 className="text-xl font-semibold">Analytics</h3>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
-          <h4 className="font-semibold text-blue-800 dark:text-blue-200">Total Projects</h4>
-          <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">{analytics.totalProjects}</p>
+          <h4 className="font-semibold text-primary dark:text-primary">Total Video</h4>
+          <p className="text-2xl font-bold text-primary dark:text-primary">{analytics.totalProjects}</p>
         </div>
         <div className="bg-green-50 dark:bg-green-900/20 p-4 rounded-lg">
           <h4 className="font-semibold text-green-800 dark:text-green-200">Completed</h4>

@@ -6,7 +6,7 @@ import Avatar from '../atoms/Avatar';
 import Progress from '../atoms/Progress';
 import { Check, Layout } from 'lucide-react';
 
-const BuddyInfoTab = ({ buddy }) => {
+const BuddyInfoTab = ({ buddy, onClick }) => {
   const avatarSrc = buddy.avatar && buddy.avatar.startsWith('https://i.pravatar.cc/')
     ? buddy.avatar
     : `https://i.pravatar.cc/96?u=${buddy.id}`;
@@ -99,7 +99,7 @@ const BuddyInfoTab = ({ buddy }) => {
           </div>
 
           <ul className="space-y-2 text-sm mb-6">
-            <li>• Total Video: {buddy.analytics.totalProjects}</li>
+            <li>• Total : {buddy.analytics.totalProjects}</li>
             <li>• Completed: {buddy.analytics.completedProjects}</li>
             <li>• Total Views: {buddy.analytics.totalViews.toLocaleString()}</li>
           </ul>
@@ -113,7 +113,7 @@ const BuddyInfoTab = ({ buddy }) => {
             <p className="text-xs text-gray-500 dark:text-gray-400">Monthly Growth</p>
           </div>
 
-          <Button className="w-full">View Details</Button>
+          <Button className="w-full" onClick={onClick}>View Details</Button>
         </div>
       </Card>
     </div>

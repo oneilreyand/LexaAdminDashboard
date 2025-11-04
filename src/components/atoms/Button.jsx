@@ -104,16 +104,16 @@ const Button = ({
 
   const overlay = `after:content-[''] after:absolute after:inset-0 after:bg-${color.overlay} after:opacity-0 after:transition-opacity hover:after:opacity-10 active:after:opacity-20`;
 
-  const classes = `${baseClasses} ${sizeClasses[size]} ${roundedClass} ${styles} ${overlay} ${className}`;
+  const classes = `${baseClasses} ${sizeClasses[size]} ${roundedClass} ${styles} ${overlay} flex items-center justify-center ${className}`;
 
   return (
     <button className={classes} disabled={disabled || loading} {...props}>
+      <span className="relative z-1">{children}</span>
       {loading && (
-        <span className="absolute left-3 top-1/2 -translate-y-1/2">
+        <span className="ml-2">
           <Spinner type={spinnerType} size="small" color="white" />
         </span>
       )}
-      <span className={`relative z-1 ${loading ? 'ml-6' : ''}`}>{children}</span>
     </button>
   );
 };

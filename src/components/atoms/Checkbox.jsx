@@ -7,7 +7,7 @@ const Checkbox = ({
   className = '',
   ...props
 }) => {
-  const baseClasses = 'w-4 h-4 accent-[#7183e8] border border-gray-300 rounded focus:ring-2 focus:ring-offset-2 focus:ring-[#7183e8] dark:ring-offset-gray-800 dark:bg-gray-700 dark:border-gray-600';
+  const baseClasses = 'w-4 h-4 accent-[rgb(29, 160, 255)] border border-gray-300 rounded focus:ring-2 focus:ring-offset-2 focus:ring-[rgb(29, 160, 255)] dark:ring-offset-gray-800 dark:bg-gray-700 dark:border-gray-600';
 
   const classes = `${baseClasses} ${className}`;
 

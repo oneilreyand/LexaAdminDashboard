@@ -15,17 +15,14 @@ function DateTimePickerDocPage() {
 
   const handleDateChange = (date) => {
     setSelectedDate(date)
-    console.log('Selected date:', date)
   }
 
   const handleDateRangeChange = (dateRange) => {
     setSelectedDateRange(dateRange)
-    console.log('Selected date range:', dateRange)
   }
 
   const handleTimeChange = (time) => {
     setSelectedTime(time)
-    console.log('Selected time:', time)
   }
 
   // Code examples
@@ -90,7 +87,7 @@ import { TimePicker } from '../components/molecules/TimePicker'`
             Date & Date Range Picker Documentation
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-400">
-            Komponen pemilih tanggal tunggal dan rentang tanggal dengan kalender interaktif
+            Single and date range picker components with interactive calendar
           </p>
         </div>
 
@@ -102,7 +99,7 @@ import { TimePicker } from '../components/molecules/TimePicker'`
           <div className="space-y-4">
             <div className="flex flex-col items-start space-y-2">
               <label className="text-sm font-medium text-blue-800 dark:text-blue-300">
-                Pilih Waktu:
+                Select Time:
               </label>
               <TimePicker
                 time={selectedTime}
@@ -118,7 +115,7 @@ import { TimePicker } from '../components/molecules/TimePicker'`
           <div className="space-y-4 mt-6">
             <div className="flex flex-col items-start space-y-2">
               <label className="text-sm font-medium text-blue-800 dark:text-blue-300">
-                Pilih Tanggal Tunggal:
+                Select Single Date:
               </label>
               <VanillaDatePicker
                 date={selectedDate}
@@ -133,7 +130,7 @@ import { TimePicker } from '../components/molecules/TimePicker'`
           <div className="space-y-4 mt-6">
             <div className="flex flex-col items-start space-y-2">
               <label className="text-sm font-medium text-blue-800 dark:text-blue-300">
-                Pilih Rentang Tanggal:
+                Select Date Range:
               </label>
               <VanillaDateRangePicker
                 date={selectedDateRange}
@@ -160,7 +157,7 @@ import { TimePicker } from '../components/molecules/TimePicker'`
                 <span className="font-medium text-blue-800 dark:text-blue-300 ml-2">Single Date Picker</span>
               </div>
               <p className="text-sm text-blue-700 dark:text-blue-400">
-                Komponen pemilih tanggal tunggal dengan kalender interaktif.
+                Single date picker component with interactive calendar.
               </p>
             </div>
 
@@ -171,7 +168,7 @@ import { TimePicker } from '../components/molecules/TimePicker'`
                 <span className="font-medium text-green-800 dark:text-green-300 ml-2">Date Range Picker</span>
               </div>
               <p className="text-sm text-green-700 dark:text-green-400">
-                Komponen pemilih rentang tanggal dengan kalender interaktif.
+                Date range picker component with interactive calendar.
               </p>
             </div>
 
@@ -182,7 +179,7 @@ import { TimePicker } from '../components/molecules/TimePicker'`
                 <span className="font-medium text-orange-800 dark:text-orange-300 ml-2">Responsive</span>
               </div>
               <p className="text-sm text-orange-700 dark:text-orange-400">
-                Desain yang responsif dan dapat disesuaikan dengan berbagai ukuran layar.
+                Responsive design that can be adjusted to various screen sizes.
               </p>
             </div>
 
@@ -193,7 +190,7 @@ import { TimePicker } from '../components/molecules/TimePicker'`
                 <span className="font-medium text-red-800 dark:text-red-300 ml-2">Controlled</span>
               </div>
               <p className="text-sm text-red-700 dark:text-red-400">
-                Komponen controlled dengan state management eksternal.
+                Controlled component with external state management.
               </p>
             </div>
 
@@ -204,7 +201,7 @@ import { TimePicker } from '../components/molecules/TimePicker'`
                 <span className="font-medium text-teal-800 dark:text-teal-300 ml-2">Customizable</span>
               </div>
               <p className="text-sm text-teal-700 dark:text-teal-400">
-                Mudah dikustomisasi dengan className dan styling tambahan.
+                Easily customizable with className and additional styling.
               </p>
             </div>
           </div>
@@ -230,7 +227,7 @@ import { TimePicker } from '../components/molecules/TimePicker'`
             {/* Component Usage */}
             <div>
               <h3 className="text-lg font-medium text-gray-800 dark:text-gray-200 mb-3">
-                2. Gunakan dalam Component
+                2. Use in Component
               </h3>
               <pre className="bg-gray-100 dark:bg-gray-700 rounded p-4 text-sm overflow-x-auto">
                 <code>{usageSnippet}</code>
@@ -240,7 +237,7 @@ import { TimePicker } from '../components/molecules/TimePicker'`
             {/* Custom Props */}
             <div>
               <h3 className="text-lg font-medium text-gray-800 dark:text-gray-200 mb-3">
-                3. Custom Props (opsional)
+                3. Custom Props (optional)
               </h3>
               <pre className="bg-gray-100 dark:bg-gray-700 rounded p-4 text-sm overflow-x-auto">
                 <code>{customPropsSnippet}</code>
@@ -264,17 +261,17 @@ import { TimePicker } from '../components/molecules/TimePicker'`
                 <div>
                   <h4 className="font-medium text-gray-700 dark:text-gray-300">VanillaDatePicker</h4>
                   <ul className="list-disc list-inside text-sm text-gray-600 dark:text-gray-400 space-y-1 ml-4">
-                    <li><code>date</code> (Date object) - Tanggal yang dipilih</li>
-                    <li><code>onDateChange</code> (function) - Callback function yang dipanggil saat tanggal berubah</li>
-                    <li><code>className</code> (string) - Custom CSS classes untuk container</li>
+                    <li><code>date</code> (Date object) - Selected date</li>
+                    <li><code>onDateChange</code> (function) - Callback function called when date changes</li>
+                    <li><code>className</code> (string) - Custom CSS classes for container</li>
                   </ul>
                 </div>
                 <div>
                   <h4 className="font-medium text-gray-700 dark:text-gray-300">VanillaDateRangePicker</h4>
                   <ul className="list-disc list-inside text-sm text-gray-600 dark:text-gray-400 space-y-1 ml-4">
-                    <li><code>date</code> (object) - Objek rentang tanggal dengan properti <code>from</code> dan <code>to</code> (Date objects)</li>
-                    <li><code>onDateChange</code> (function) - Callback function yang dipanggil saat rentang tanggal berubah</li>
-                    <li><code>className</code> (string) - Custom CSS classes untuk container</li>
+                    <li><code>date</code> (object) - Date range object with <code>from</code> and <code>to</code> properties (Date objects)</li>
+                    <li><code>onDateChange</code> (function) - Callback function called when date range changes</li>
+                    <li><code>className</code> (string) - Custom CSS classes for container</li>
                   </ul>
                 </div>
               </div>
@@ -285,8 +282,8 @@ import { TimePicker } from '../components/molecules/TimePicker'`
                 Dependencies
               </h3>
               <ul className="list-disc list-inside text-sm text-gray-600 dark:text-gray-400 space-y-1">
-                <li><code>Vanilla JavaScript</code> - Menggunakan built-in Date API tanpa library eksternal</li>
-                <li><code>lucide-react</code> - Untuk ikon (jika diperlukan)</li>
+                <li><code>Vanilla JavaScript</code> - Uses built-in Date API without external libraries</li>
+                <li><code>lucide-react</code> - For icons (if needed)</li>
               </ul>
             </div>
           </div>

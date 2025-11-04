@@ -40,7 +40,7 @@ function AlertDocPage() {
             Alert Documentation
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-400">
-            Komponen alert yang fleksibel untuk menampilkan pesan informasi, peringatan, dan bahaya
+            Flexible alert component for displaying information, warning, and danger messages
           </p>
         </div>
 
@@ -70,7 +70,7 @@ function AlertDocPage() {
         {/* Variants Overview */}
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
           <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-6">
-            Varian Alert
+            Alert Variants
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* Info */}
@@ -81,7 +81,7 @@ function AlertDocPage() {
                 </Alert>
               </div>
               <p className="text-sm text-blue-700 dark:text-blue-400">
-                Alert untuk informasi umum
+                Alert for general information
               </p>
               <div className="mt-2 text-xs text-blue-600 dark:text-blue-500">
                 Warna: Biru (#3B82F6)

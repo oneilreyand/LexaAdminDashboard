@@ -4,7 +4,12 @@ import { useSelector } from 'react-redux';
 
 const ProtectedRoute = () => {
   const location = useLocation();
-  const isAuthenticated = useSelector((state) => state.authReducers.isAuthenticated);
+  const { isAuthenticated, authInitialized } = useSelector((state) => state.authReducers);
+
+  if (!authInitialized) {
+    return null; // or a loading spinner
+  }
+
   return isAuthenticated ? <Outlet /> : <Navigate to="/login" state={{ from: location }} replace />;
 };
 

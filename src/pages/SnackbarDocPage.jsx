@@ -55,7 +55,7 @@ showMessage('Custom type dan duration', 'warning', 3000)`
             Snackbar Documentation
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-400">
-            Komponen snackbar untuk menampilkan notifikasi sementara kepada pengguna
+            Snackbar component for displaying temporary notifications to users
           </p>
         </div>
 

@@ -1,10 +1,11 @@
-import {useState, useEffect} from 'react'
+import {useState, useEffect, Suspense} from 'react'
 import { useSelector } from 'react-redux';
 import Sidebar from "../organisms/Sidebar";
 import Header from "../organisms/Header";
 import Snackbar from "../organisms/Snackbar";
 import { Outlet } from "react-router-dom";
 import ErrorBoundary from "../../pages/ErrorBoundary";
+import Spinner from "../atoms/Spinner";
 
 export default function MainTemplate() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -36,7 +37,13 @@ export default function MainTemplate() {
         {/* Content */}
         <main className="flex-1 overflow-y-auto px-6 pb-6">
           <ErrorBoundary>
-            <Outlet />
+            <Suspense fallback={
+              <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900">
+                <Spinner size="large" />
+              </div>
+            }>
+              <Outlet />
+            </Suspense>
           </ErrorBoundary>
         </main>
       </div>

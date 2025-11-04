@@ -72,7 +72,7 @@ const BuddyListPage = () => {
             data={buddies}
             columns={columns}
             pagination={true}
-            pageSize={3}
+            pageSize={5}
             showPageSizeOptions={true}
             pageSizeOptions={[5, 10, 20]}
             striped={true}
@@ -102,6 +102,11 @@ const BuddyDetailPage = ({ buddy, onBack }) => {
     { id: 'analytics', label: 'Analytics' },
   ];
 
+  const onClickAnalytics = () => {
+    window.scrollTo(0, 0);
+    setActiveTab('analytics');
+  }
+
   return (
     <div className="h-full">
       <div className="space-y-8 p-1 w-full mx-auto">
@@ -118,10 +123,10 @@ const BuddyDetailPage = ({ buddy, onBack }) => {
           </div>
           <div className="flex">
             <div className="w-[30%] p-6 dark:border-gray-700">
-              <BuddyInfoTab buddy={buddy} />
+              <BuddyInfoTab buddy={buddy} onClick={onClickAnalytics}/>
             </div>
             <div className="w-[70%] p-8">
-              <TabsNav tabs={tabs} onTabChange={setActiveTab} />
+              <TabsNav tabs={tabs} onTabChange={setActiveTab} activeTab={activeTab} />
               <div className="p-6">
                 {activeTab === 'balance' && <BuddyBalance projects={buddy.projects} />}
                 {activeTab === 'videos' && <BuddyVideosTab videos={buddy.videos} navigate={navigate} />}

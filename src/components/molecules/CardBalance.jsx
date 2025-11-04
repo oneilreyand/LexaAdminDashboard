@@ -5,7 +5,7 @@ const CardBalance = () => {
     <div className="w-full max-w-lg mx-auto p-2">
       <div
         className="relative overflow-hidden rounded-3xl p-8 text-white shadow-[0_25px_80px_-10px_rgba(113,131,232,0.4),0_15px_35px_-5px_rgba(113,131,232,0.3)] transition-all duration-300 hover:shadow-[0_35px_100px_-10px_rgba(113,131,232,0.5),0_20px_45px_-5px_rgba(113,131,232,0.4)] hover:-translate-y-2"
-        style={{ background: "linear-gradient(135deg, #7183e8 0%, #6470c4 100%)" }}
+        style={{ background: "linear-gradient(135deg, rgb(29, 160, 255) 0%, #6470c4 100%)" }}
       >
 
         {/* Card Balance Label */}

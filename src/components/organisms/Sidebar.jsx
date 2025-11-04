@@ -3,11 +3,8 @@ import { useDispatch } from 'react-redux';
 import { setSidebarCollapsed } from '../../store/action/sidebar';
 import {
   LayoutDashboard,
-  ShoppingCart,
   Package,
   GraduationCap,
-  Mail,
-  MessageSquare,
   Calendar,
   Settings2,
   Layers,
@@ -16,19 +13,21 @@ import {
   Users,
   Kanban as KanbanIcon,
   Video,
+  Trophy,
 } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import MenuSection from "./MenuSection";
+import nextLogo from '../../assets/next-level-ic.svg';
 
 const menuItems = [
   { label: "Dashboards", icon: <LayoutDashboard size={20} />, path: "/dashboard", badge: 5 },
   { label: "Components", icon: <Box size={20} />, path: "/components" },
   { label: "Course Video", icon: <Video size={20} />, path: "/list-video" },
   { label: "Buddy", icon: <Users size={20} />, path: "/buddy" },
-  { label: "eCommerce", icon: <ShoppingCart size={20} />, path: "/ecommerce" },
-  { label: "Logistics", icon: <Package size={20} />, path: "/logistics" },
-  { label: "Academy", icon: <GraduationCap size={20} />, path: "/academy" },
-  { label: "Layouts", icon: <Layers size={20} />, path: "/layouts" },
+  { label: "Quest", icon: <Trophy size={20} />, path: "/quest" },
+  // { label: "Logistics", icon: <Package size={20} />, path: "/logistics" },
+  // { label: "Academy", icon: <GraduationCap size={20} />, path: "/academy" },
+  // { label: "Layouts", icon: <Layers size={20} />, path: "/layouts" },
 ];
 
 const appsPages = [
@@ -97,14 +96,16 @@ const Sidebar = ({ isOpen, closeSidebar }) => {
       {/* Header mobile close button */}
       <div className="p-5 flex items-center justify-between md:justify-start space-x-3">
         <div className="flex items-center space-x-3">
-          <span className="text-sub-menu-active text-2xl">⚡</span>
+          <img src={nextLogo} alt="Next Dashboard" className="text-sub-menu-active text-2xl"/>
           <span
             className="
             font-bold text-xl text-sidebar-text dark:text-dark-text
             block
-            md:opacity-0 md:group-hover:opacity-100"
+            md:opacity-0 md:group-hover:opacity-100
+            min-w-full
+            "
             >
-            Next Dashboard
+            Next Level
           </span>
         </div>
         <button

@@ -110,7 +110,7 @@ const TableSample = () => {
       {selectedRows.length > 0 && (
         <div className="mb-4 p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
           <div className="flex items-center justify-between">
-            <p className="text-sm text-blue-800 dark:text-blue-300">
+            <p className="text-sm text-primary dark:text-primary">
               Selected: {selectedRows.length} rows
             </p>
             <div className="flex space-x-2">

@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { User, Shield, CreditCard } from 'lucide-react';
+import { User, Shield, CreditCard, Activity } from 'lucide-react';
 import TabsNav from '../components/molecules/TabsNav';
 import AccountSettings from './AccountSettings';
 import SecuritySettings from './SecuritySettings';
 import BillingSettings from './BillingSettings';
+import ActivityLogsPage from './ActivityLogsPage';
 
 function Settings() {
   const [activeTab, setActiveTab] = useState('account');
@@ -12,6 +13,7 @@ function Settings() {
     { id: 'account', label: 'Account', icon: <User className="w-4 h-4" /> },
     { id: 'security', label: 'Security', icon: <Shield className="w-4 h-4" /> },
     { id: 'billing', label: 'Billing & Plans', icon: <CreditCard className="w-4 h-4" /> },
+    { id: 'activity', label: 'Activity Logs', icon: <Activity className="w-4 h-4" /> },
   ];
 
   const renderContent = () => {
@@ -22,6 +24,8 @@ function Settings() {
         return <SecuritySettings />;
       case 'billing':
         return <BillingSettings />;
+      case 'activity':
+        return <ActivityLogsPage />;
       default:
         return null;
     }

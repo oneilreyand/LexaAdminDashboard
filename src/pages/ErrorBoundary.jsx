@@ -22,7 +22,7 @@ class ErrorBoundaryComponent extends React.Component {
   }
 
   componentDidCatch(error) {
-    console.log('Error caught by ErrorBoundary:', error)
+    console.error('Error caught by ErrorBoundary:', error)
   }
 
   componentDidUpdate(prevProps) {

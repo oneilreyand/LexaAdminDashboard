@@ -9,7 +9,7 @@ const SearchInput = ({ placeholder = "Search...", className = '', ...props }) =>
       <Input
         type="text"
         placeholder={placeholder}
-        className="ml-2 flex-1 text-custom-blue-600 dark:text-gray-300"
+        className="ml-2 flex-1 text-blue-600 dark:text-gray-300"
         {...props}
       />
     </div>

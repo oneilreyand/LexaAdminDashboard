@@ -1,12 +1,22 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Button from "../atoms/Button";
 import useSnackbar from "../../hooks/useSnackbar";
 
-function ProfileUpload() {
+function ProfileUpload({ userData }) {
   const { showSuccess, showError } = useSnackbar();
   const [avatarUrl, setAvatarUrl] = useState("https://i.pravatar.cc/100");
   const [isDragOver, setIsDragOver] = useState(false);
   const fileInputRef = useRef(null);
+
+  useEffect(() => {
+    if (userData && userData.profile?.avatar) {
+      setAvatarUrl(userData.profile.avatar);
+    }
+  }, [userData]);
+
+  const handleImageError = () => {
+    setAvatarUrl("https://i.pravatar.cc/100");
+  };
 
   const handleFileUpload = (event) => {
     const file = event.target.files?.[0];
@@ -76,7 +86,7 @@ function ProfileUpload() {
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
       >
-        <img src={avatarUrl} alt="Profile photo" className="h-full w-full object-cover" />
+        <img src={avatarUrl} alt="Profile photo" className="h-full w-full object-cover" onError={handleImageError} />
         {isDragOver && (
           <div className="absolute inset-0 bg-blue-500 bg-opacity-50 flex items-center justify-center">
             <span className="text-white font-medium">Drop here</span>

@@ -48,7 +48,7 @@ function ButtonDocPage() {
             Button Documentation
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-400">
-            Komponen button yang fleksibel dengan berbagai varian, ukuran, dan gaya
+            Flexible button component with various variants, sizes, and styles
           </p>
         </div>
 
@@ -132,6 +132,14 @@ function ButtonDocPage() {
                 >
                   Outline
                 </Button>
+                <Button
+                  variant="secondary"
+                  styleType="outline"
+                  borderless
+                  onClick={() => handleClick('borderless')}
+                >
+                  Borderless Outline
+                </Button>
               </div>
             </div>
 
@@ -180,6 +188,36 @@ function ButtonDocPage() {
                   onClick={() => handleClick('rounded')}
                 >
                   Rounded
+                </Button>
+              </div>
+            </div>
+
+            {/* Loading States */}
+            <div>
+              <h3 className="text-lg font-medium text-blue-800 dark:text-blue-300 mb-2">Loading States</h3>
+              <div className="flex flex-wrap gap-4">
+                <Button
+                  variant="primary"
+                  loading
+                  onClick={() => handleClick('loading')}
+                >
+                  Loading
+                </Button>
+                <Button
+                  variant="success"
+                  loading
+                  spinnerType="dots"
+                  onClick={() => handleClick('loading-dots')}
+                >
+                  Loading Dots
+                </Button>
+                <Button
+                  variant="danger"
+                  loading
+                  spinnerType="pulse"
+                  onClick={() => handleClick('loading-pulse')}
+                >
+                  Loading Pulse
                 </Button>
               </div>
             </div>
@@ -357,11 +395,14 @@ function ButtonDocPage() {
                 Props
               </h3>
               <ul className="list-disc list-inside text-sm text-gray-600 dark:text-gray-400 space-y-1">
-                <li><code>variant</code> (string) - Varian warna: 'primary', 'secondary', 'success', 'danger', 'warning', 'info', 'dark' (default: 'primary')</li>
+                <li><code>variant</code> (string) - Varian warna: 'primary', 'secondary', 'success', 'danger', 'warning', 'info', 'dark', 'ghost' (default: 'primary')</li>
                 <li><code>styleType</code> (string) - Gaya button: 'basic', 'label', 'outline' (default: 'basic')</li>
                 <li><code>size</code> (string) - Ukuran button: 'small', 'medium', 'large' (default: 'medium')</li>
                 <li><code>disabled</code> (boolean) - Apakah button disabled (default: false)</li>
                 <li><code>rounded</code> (boolean) - Apakah button rounded full (default: false)</li>
+                <li><code>loading</code> (boolean) - Menampilkan spinner loading (default: false)</li>
+                <li><code>spinnerType</code> (string) - Tipe spinner: 'spinner', 'dots', 'pulse' (default: 'spinner')</li>
+                <li><code>borderless</code> (boolean) - Menghilangkan border pada outline style (default: false)</li>
                 <li><code>className</code> (string) - Custom CSS classes tambahan</li>
                 <li><code>children</code> (node) - Konten di dalam button</li>
                 <li><code>...props</code> - Props HTML button lainnya (onClick, etc.)</li>

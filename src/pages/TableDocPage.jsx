@@ -74,7 +74,7 @@ const data = [
             Table Documentation
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-400">
-            Komponen table yang fleksibel dengan fitur pagination dan styling options
+            Flexible table component with pagination and styling options
           </p>
         </div>
 

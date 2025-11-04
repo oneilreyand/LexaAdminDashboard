@@ -32,7 +32,7 @@ function SpinnerDocPage() {
             Spinner Documentation
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-400">
-            Komponen spinner dengan dua tipe: border (spinner) dan growing, serta ukuran yang dapat disesuaikan.
+            Spinner component with two types: border (spinner) and growing, and adjustable sizes.
           </p>
         </div>
 
@@ -119,7 +119,7 @@ function SpinnerDocPage() {
 
         <div className="bg-gray-50 dark:bg-gray-800 rounded-lg shadow-md p-6">
           <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-4">
-            Cara Penggunaan
+            Usage
           </h2>
           <div className="space-y-6">
             <div>
@@ -132,7 +132,7 @@ function SpinnerDocPage() {
             </div>
             <div>
               <h3 className="text-lg font-medium text-gray-800 dark:text-gray-200 mb-3">
-                2. Gunakan dalam Component
+                2. Use in Component
               </h3>
               <pre className="bg-gray-100 dark:bg-gray-700 rounded p-4 text-sm overflow-x-auto">
                 <code>{usageSnippet}</code>
@@ -151,10 +151,10 @@ function SpinnerDocPage() {
                 Props
               </h3>
               <ul className="list-disc list-inside text-sm text-gray-600 dark:text-gray-400 space-y-1">
-                <li><code>type</code> (string) - Tipe spinner: 'spinner' (border) atau 'growing' (default: 'spinner')</li>
-                <li><code>size</code> (string) - Ukuran spinner: 'small', 'medium', 'large' (default: 'medium')</li>
-                <li><code>color</code> (string) - Warna spinner: 'primary', 'secondary', 'success', 'danger', 'warning', 'info', 'dark' (default: 'primary')</li>
-                <li><code>className</code> (string) - Kelas CSS tambahan</li>
+                <li><code>type</code> (string) - Spinner type: 'spinner' (border) or 'growing' (default: 'spinner')</li>
+                <li><code>size</code> (string) - Spinner size: 'small', 'medium', 'large' (default: 'medium')</li>
+                <li><code>color</code> (string) - Spinner color: 'primary', 'secondary', 'success', 'danger', 'warning', 'info', 'dark' (default: 'primary')</li>
+                <li><code>className</code> (string) - Additional CSS classes</li>
               </ul>
             </div>
           </div>

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 
 const Popover = ({ children, open, onOpenChange, ...props }) => {
   const [isOpen, setIsOpen] = useState(open || false);
@@ -17,7 +17,7 @@ const Popover = ({ children, open, onOpenChange, ...props }) => {
     onOpenChange?.(newOpen);
   };
 
-  const handleClickOutside = (event) => {
+  const handleClickOutside = useCallback((event) => {
     if (
       triggerRef.current &&
       !triggerRef.current.contains(event.target) &&
@@ -27,7 +27,7 @@ const Popover = ({ children, open, onOpenChange, ...props }) => {
       setIsOpen(false);
       onOpenChange?.(false);
     }
-  };
+  }, [onOpenChange]);
 
   useEffect(() => {
     if (isOpen) {
@@ -38,7 +38,7 @@ const Popover = ({ children, open, onOpenChange, ...props }) => {
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, [isOpen]);
+  }, [isOpen, handleClickOutside]);
 
   const trigger = React.Children.toArray(children).find(
     (child) => child.type === PopoverTrigger

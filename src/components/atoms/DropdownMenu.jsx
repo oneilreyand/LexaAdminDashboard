@@ -39,9 +39,9 @@ const DropdownMenu = ({ label, icon, items, activeItemId, onItemSelect, isDarkMo
         className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-colors
           ${
             activeItemId && items.some(item => item.id === activeItemId)
-              ? isDarkMode 
-                ? "bg-indigo-900/30 text-indigo-300" 
-                : "bg-indigo-100 text-indigo-600"
+              ? isDarkMode
+                ? "bg-dark-sidebar text-primary"
+                : "bg-primary/20 text-primary"
               : isDarkMode
                 ? "text-gray-300 hover:bg-gray-700/50"
                 : "text-gray-600 hover:bg-gray-100"
@@ -62,8 +62,8 @@ const DropdownMenu = ({ label, icon, items, activeItemId, onItemSelect, isDarkMo
                 ${
                   activeItemId === item.id
                     ? isDarkMode
-                      ? "bg-indigo-900/30 text-indigo-300"
-                      : "bg-indigo-100 text-indigo-600"
+                      ? "bg-dark-sidebar text-primary"
+                      : "bg-primary/20 text-primary"
                     : isDarkMode
                       ? "text-gray-300 hover:bg-gray-700/50"
                       : "text-gray-600 hover:bg-gray-100"

@@ -14,7 +14,7 @@ function ModalDocPage() {
             Modal Documentation
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-400">
-            Komponen modal dengan efek fade in saat dibuka
+            Modal component with fade-in effect when opened
           </p>
         </div>
 
@@ -31,7 +31,7 @@ function ModalDocPage() {
         {/* Features Overview */}
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
           <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-6">
-            Fitur Modal
+            Modal Features
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             <div className="border border-blue-200 dark:border-blue-800 rounded-lg p-4 bg-blue-50 dark:bg-blue-900/20">
@@ -40,7 +40,7 @@ function ModalDocPage() {
                 <span className="font-medium text-blue-800 dark:text-blue-300 ml-2">Fade In</span>
               </div>
               <p className="text-sm text-blue-700 dark:text-blue-400">
-                Efek fade in yang smooth saat modal dibuka.
+                Smooth fade-in effect when the modal opens.
               </p>
             </div>
 
@@ -50,7 +50,7 @@ function ModalDocPage() {
                 <span className="font-medium text-green-800 dark:text-green-300 ml-2">Centered</span>
               </div>
               <p className="text-sm text-green-700 dark:text-green-400">
-                Modal selalu terpusat di tengah layar.
+                Modal is always centered in the middle of the screen.
               </p>
             </div>
 
@@ -60,7 +60,7 @@ function ModalDocPage() {
                 <span className="font-medium text-orange-800 dark:text-orange-300 ml-2">Keyboard</span>
               </div>
               <p className="text-sm text-orange-700 dark:text-orange-400">
-                Tekan ESC untuk menutup modal.
+                Press ESC to close the modal.
               </p>
             </div>
 
@@ -70,7 +70,7 @@ function ModalDocPage() {
                 <span className="font-medium text-red-800 dark:text-red-300 ml-2">Auto Close</span>
               </div>
               <p className="text-sm text-red-700 dark:text-red-400">
-                Klik di luar modal untuk menutup.
+                Click outside the modal to close.
               </p>
             </div>
 
@@ -80,7 +80,7 @@ function ModalDocPage() {
                 <span className="font-medium text-purple-800 dark:text-purple-300 ml-2">Dark Mode</span>
               </div>
               <p className="text-sm text-purple-700 dark:text-purple-400">
-                Mendukung tema gelap dan terang.
+                Supports dark and light themes.
               </p>
             </div>
           </div>
@@ -89,7 +89,7 @@ function ModalDocPage() {
         {/* Usage Documentation */}
         <div className="bg-gray-50 dark:bg-gray-800 rounded-lg shadow-md p-6">
           <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-4">
-            Cara Penggunaan
+            Usage
           </h2>
 
           <div className="space-y-6">
@@ -104,7 +104,7 @@ function ModalDocPage() {
 
             <div>
               <h3 className="text-lg font-medium text-gray-800 dark:text-gray-200 mb-3">
-                2. Gunakan dalam Component
+                2. Use in Component
               </h3>
               <pre className="bg-gray-100 dark:bg-gray-700 rounded p-4 text-sm overflow-x-auto">
                 <code>{`const [isOpen, setIsOpen] = useState(false)
@@ -141,9 +141,9 @@ return (
                 Props
               </h3>
               <ul className="list-disc list-inside text-sm text-gray-600 dark:text-gray-400 space-y-1 ml-4">
-                <li><code>isOpen</code> (boolean) - Mengontrol apakah modal terbuka</li>
-                <li><code>onClose</code> (function) - Callback function saat modal ditutup</li>
-                <li><code>children</code> (ReactNode) - Konten yang akan ditampilkan di dalam modal</li>
+                <li><code>isOpen</code> (boolean) - Controls whether the modal is open</li>
+                <li><code>onClose</code> (function) - Callback function when modal is closed</li>
+                <li><code>children</code> (ReactNode) - Content to be displayed inside the modal</li>
               </ul>
             </div>
           </div>

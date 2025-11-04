@@ -16,11 +16,11 @@
 
   /* Typography */
   h1, h2, h3, h4, h5, h6 {
-    @apply text-custom-blue-600;
+    color: rgb(29, 160, 255);
   }
 
   .subheading, .secondary-text {
-    @apply text-slate-500;
+    @apply text-gray-500;
   }
 
   p, body {
@@ -47,7 +47,7 @@
   }
 
   .icon-secondary {
-    @apply text-slate-500;
+    @apply text-gray-500;
   }
 
   .icon-success {
@@ -185,19 +185,19 @@
   }
 
   .dark .rdp-day:hover:not([disabled]) {
-    background-color: #7183e8; /* blue-500 */
+    background-color: rgb(29, 160, 255); /* blue-500 */
     color: white;
   }
 
   .dark .rdp-day_selected,
   .dark .rdp-day_selected:hover {
-    background-color: #7183e8; /* blue-600 */
+    background-color: rgb(29, 160, 255); /* blue-600 */
     color: white;
   }
 
   .dark .rdp-day_today {
     font-weight: bold;
-    border-color: #7183e8; /* blue-600 */
+    border-color: rgb(29, 160, 255); /* blue-600 */
   }
 
 

@@ -13,6 +13,9 @@ import SpinnerDocPage from './SpinnerDocPage'
 import TooltipDocPage from './TooltipDocPage'
 import AlertDocPage from './AlertDocPage'
 import PaginationDocPage from './PaginationDocPage'
+import FormDocPage from './FormDocPage'
+import ChartDocPage from './ChartDocPage'
+import NotificationPage from './NotificationPage'
 
 
 const Components = () => {
@@ -61,7 +64,7 @@ const Components = () => {
       label: 'Form',
       icon: <BookCheck className="w-4 h-4" />
     },
-    
+
   ]
 
   return (
@@ -75,7 +78,7 @@ const Components = () => {
             {activeTab === 'button' && <ButtonDocPage />}
             {activeTab === 'spinner' && <SpinnerDocPage />}
             {activeTab === 'pagination' && <PaginationDocPage />}
-            {activeTab === 'notifications' && <NoContent />}
+            {activeTab === 'notifications' && <NotificationPage />}
             {activeTab === 'date&timePicker' && <DateRangePickerDocPage />}
             {activeTab === 'offcanvas' && <OffCanvasDocPage />}
             {activeTab === 'modal' && <ModalDocPage />}
@@ -83,6 +86,8 @@ const Components = () => {
             {activeTab === 'alert' && <AlertDocPage />}
             {activeTab === 'docTable' && <TableDocPage />}
             {activeTab === 'exampleTable' && <TableSample />}
+            {activeTab === 'chart' && <ChartDocPage />}
+            {activeTab === 'form' && <FormDocPage />}
           </div>
         </div>
       </div>
