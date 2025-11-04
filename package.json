@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@redux-devtools/extension": "^3.3.0",
-    "@reduxjs/toolkit": "^2.9.2",
+    "@reduxjs/toolkit": "^2.10.0",
     "apexcharts": "^5.3.5",
     "axios": "^1.12.2",
     "clsx": "^2.1.1",
